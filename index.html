@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandro Barber | Barbearia Premium & Clube</title>
+    <meta name="description" content="Seu estilo merece mais do que um simples corte. Entre para o Clube Sandro Barber e garanta experiência, qualidade e economia.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN para facilidade de implementação) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sandro: {
+                            black: '#0F0F0F',
+                            graphite: '#1E1E1E',
+                            dark: '#2A2A2A',
+                            light: '#F8F9FA',
+                            gold: '#D4AF37',
+                            goldHover: '#C5A028'
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        body: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS para Animações -->
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #0F0F0F; color: #F8F9FA; }
+        h1, h2, h3, h4, h5, h6, .font-heading { font-family: 'Playfair Display', serif; }
+        
+        /* Classes de Animação de Scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Menu Mobile Escondido */
+        #mobile-menu {
+            transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+
+        /* Ajuste de vídeo hero para formatos verticais */
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 120%;
+            min-height: 120%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            object-position: center;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- WhatsApp Link Global -->
+    <script>
+        const whatsappNumber = "558387460582"; // Substitua pelo número real da barbearia
+        const clubeMessage = encodeURIComponent("Quero assinar o plano do Clube Sandro Barber.");
+        const defaultMessage = encodeURIComponent("Olá, Sandro Barber! Gostaria de agendar um horário.");
+    </script>
+
+    <!-- ======================== HEADER ======================== -->
+    <header class="fixed w-full top-0 z-50 bg-sandro-black/95 backdrop-blur-md border-b border-sandro-graphite transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-36 md:h-44 py-4">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#">
+                        <img src="imgs/logo.png" alt="Logo Sandro Barber" class="h-24 md:h-40 w-auto max-w-[240px]">
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-sm font-medium text-gray-300 hover:text-sandro-gold transition-colors">Início</a>
+                    <a href="#sobre" class="text-sm font-medium text-gray-300 hover:text-sandro-gold transition-colors">Sobre</a>
+                    <a href="#clube" class="text-sm font-medium text-sandro-gold hover:text-sandro-goldHover transition-colors">Clube</a>
+                    <a href="#galeria" class="text-sm font-medium text-gray-300 hover:text-sandro-gold transition-colors">Galeria</a>
+                    <a href="#instagram" class="text-sm font-medium text-gray-300 hover:text-sandro-gold transition-colors">Instagram</a>
+                    <a href="#contato" class="text-sm font-medium text-gray-300 hover:text-sandro-gold transition-colors">Contato</a>
+                    
+                    <a href="javascript:void(0)" onclick="window.open(`https://wa.me/${whatsappNumber}?text=${defaultMessage}`, '_blank')" 
+                       class="inline-flex items-center justify-center px-6 py-2.5 border border-transparent text-sm font-medium rounded-sm text-sandro-black bg-sandro-gold hover:bg-sandro-goldHover transition-all transform hover:scale-105">
+                        <i class="fab fa-whatsapp mr-2 text-lg"></i> Agendar Agora
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden bg-sandro-graphite">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#inicio" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-sandro-gold">Início</a>
+                <a href="#sobre" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-sandro-gold">Sobre</a>
+                <a href="#clube" class="block px-3 py-2 text-base font-medium text-sandro-gold">Clube</a>
+                <a href="#galeria" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-sandro-gold">Galeria</a>
+                <a href="#contato" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-sandro-gold">Contato</a>
+                <a href="javascript:void(0)" onclick="window.open(`https://wa.me/${whatsappNumber}?text=${defaultMessage}`, '_blank')" 
+                   class="mt-4 w-full flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-sm text-sandro-black bg-sandro-gold hover:bg-sandro-goldHover">
+                    <i class="fab fa-whatsapp mr-2"></i> Agendar pelo WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================== HERO SECTION ======================== -->
+    <section id="inicio" class="relative pt-20 pb-32 flex items-center min-h-[90vh] overflow-hidden">
+        <!-- Background Video com Overlay escuro -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <video autoplay muted loop playsinline class="hero-video">
+                <source src="imgs/video1.mp4" type="video/mp4">
+                Seu navegador não suporta vídeo.
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-r from-sandro-black via-sandro-black/80 to-sandro-black/40"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-2xl fade-in pt-10">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white leading-tight mb-6">
+                    Seu estilo merece mais do que um <span class="text-sandro-gold italic">simples corte.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-8 font-light">
+                    Experiência, qualidade e economia para quem gosta de estar sempre alinhado.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                    <a href="#clube" class="inline-flex justify-center items-center px-8 py-4 text-base font-medium rounded-sm text-sandro-black bg-sandro-gold hover:bg-sandro-goldHover transition-all transform hover:scale-105">
+                        Entrar para o Clube
+                    </a>
+                    <a href="javascript:void(0)" onclick="window.open(`https://wa.me/${whatsappNumber}?text=${defaultMessage}`, '_blank')" 
+                       class="inline-flex justify-center items-center px-8 py-4 border border-sandro-gold text-base font-medium rounded-sm text-sandro-gold hover:bg-sandro-gold/10 transition-all">
+                        <i class="fab fa-whatsapp mr-2"></i> Falar no WhatsApp
+                    </a>
+                </div>
+
+                <!-- Indicadores -->
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 text-sm text-gray-400 font-medium">
+                    <div class="flex items-center"><i class="fas fa-check text-sandro-gold mr-2"></i> Atendimento Profissional</div>
+                    <div class="flex items-center"><i class="fas fa-check text-sandro-gold mr-2"></i> Ambiente Confortável</div>
+                    <div class="flex items-center"><i class="fas fa-check text-sandro-gold mr-2"></i> Clube de Benefícios</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== SOBRE A BARBEARIA ======================== -->
+    <section id="sobre" class="py-24 bg-sandro-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="fade-in order-2 md:order-1 relative">
+                    <img src="imgs/logo2.png" alt="Corte de cabelo profissional" class="rounded-sm shadow-2xl z-10 relative object-contain h-[520px] md:h-[560px] w-full bg-sandro-black" />
+                    <!-- Elemento decorativo -->
+                    <div class="absolute -bottom-6 -left-6 w-full h-full border-2 border-sandro-gold rounded-sm z-0 hidden md:block"></div>
+                </div>
+                
+                <div class="fade-in order-1 md:order-2">
+                    <span class="text-sandro-gold font-bold tracking-widest text-sm uppercase mb-3 block">Sobre Nós</span>
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Tradição, Corte Preciso e Confiança.</h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        A Sandro Barber não é apenas um lugar para cortar o cabelo e aparar a barba. É o seu momento de cuidar de si mesmo em um ambiente pensado para o homem moderno. Unimos a tradição da barbearia clássica com técnicas modernas e atendimento de excelência.
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Nossos profissionais são altamente qualificados e dedicados a entregar o visual perfeito, garantindo que você saia da nossa cadeira com a autoestima lá em cima e pronto para qualquer desafio.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mt-8 border-t border-sandro-graphite pt-8">
+                        <div>
+                            <h4 class="text-3xl font-heading font-bold text-sandro-gold mb-1">10+</h4>
+                            <p class="text-sm text-gray-400">Anos de Experiência</p>
+                        </div>
+                        <div>
+                            <h4 class="text-3xl font-heading font-bold text-sandro-gold mb-1">5k+</h4>
+                            <p class="text-sm text-gray-400">Clientes Satisfeitos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== BENEFÍCIOS ======================== -->
+    <section class="py-20 bg-sandro-graphite border-y border-sandro-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">A Experiência Sandro Barber</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Tudo o que você precisa para manter seu visual em dia com máximo conforto e praticidade.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-sandro-black p-8 rounded-sm border border-transparent hover:border-sandro-gold transition-colors duration-300 fade-in group">
+                    <div class="w-14 h-14 bg-sandro-graphite rounded-full flex items-center justify-center mb-6 group-hover:bg-sandro-gold transition-colors duration-300">
+                        <i class="fas fa-cut text-xl text-sandro-gold group-hover:text-sandro-black"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-3">Atendimento de Qualidade</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Atenção aos detalhes em cada serviço. Seu estilo executado à perfeição.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-sandro-black p-8 rounded-sm border border-transparent hover:border-sandro-gold transition-colors duration-300 fade-in group" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-sandro-graphite rounded-full flex items-center justify-center mb-6 group-hover:bg-sandro-gold transition-colors duration-300">
+                        <i class="fas fa-couch text-xl text-sandro-gold group-hover:text-sandro-black"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-3">Ambiente Confortável</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Climatizado, com boa música, café expresso e cerveja gelada à sua disposição.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-sandro-black p-8 rounded-sm border border-transparent hover:border-sandro-gold transition-colors duration-300 fade-in group" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-sandro-graphite rounded-full flex items-center justify-center mb-6 group-hover:bg-sandro-gold transition-colors duration-300">
+                        <i class="fas fa-calendar-check text-xl text-sandro-gold group-hover:text-sandro-black"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-3">Agendamento Fácil</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Sem filas. Marque seu horário rapidamente pelo WhatsApp com poucos cliques.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-sandro-black p-8 rounded-sm border border-transparent hover:border-sandro-gold transition-colors duration-300 fade-in group">
+                    <div class="w-14 h-14 bg-sandro-graphite rounded-full flex items-center justify-center mb-6 group-hover:bg-sandro-gold transition-colors duration-300">
+                        <i class="fas fa-wallet text-xl text-sandro-gold group-hover:text-sandro-black"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-3">Melhor Custo-Benefício</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Serviço premium com preço justo. Planos exclusivos para clientes frequentes.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="bg-sandro-black p-8 rounded-sm border border-transparent hover:border-sandro-gold transition-colors duration-300 fade-in group" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-sandro-graphite rounded-full flex items-center justify-center mb-6 group-hover:bg-sandro-gold transition-colors duration-300">
+                        <i class="fas fa-medal text-xl text-sandro-gold group-hover:text-sandro-black"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-3">Profissionais Qualificados</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Equipe atualizada com as últimas tendências e técnicas clássicas da barbearia.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="bg-sandro-black p-8 rounded-sm border border-transparent hover:border-sandro-gold transition-colors duration-300 fade-in group" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-sandro-graphite rounded-full flex items-center justify-center mb-6 group-hover:bg-sandro-gold transition-colors duration-300">
+                        <i class="fas fa-star text-xl text-sandro-gold group-hover:text-sandro-black"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-3">Economia Frequente</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Membros do nosso Clube garantem o visual impecável pagando bem menos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== CLUBE SANDRO BARBER (CONVERSÃO PRINCIPAL) ======================== -->
+    <section id="clube" class="py-24 bg-sandro-black relative overflow-hidden">
+        <!-- Glow effects background -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-full max-h-[800px] bg-sandro-gold/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-sandro-gold font-bold tracking-widest text-sm uppercase mb-3 block">Programa de Assinatura</span>
+                <h2 class="text-4xl md:text-5xl font-heading font-bold mb-6">Entre para o Clube Sandro Barber</h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto">Mais economia, mais praticidade e seu visual sempre em dia. O melhor investimento para sua imagem pessoal.</p>
+            </div>
+
+            <!-- Card Premium -->
+            <div class="max-w-4xl mx-auto bg-sandro-graphite border border-sandro-gold/30 rounded-lg shadow-[0_0_40px_rgba(212,175,55,0.05)] overflow-hidden fade-in">
+                
+                <div class="flex flex-col lg:flex-row">
+                    <!-- Left Side (Preço e CTA) -->
+                    <div class="lg:w-2/5 bg-sandro-dark p-10 flex flex-col justify-center items-center text-center border-b lg:border-b-0 lg:border-r border-sandro-gold/20 relative">
+                        <div class="absolute top-0 right-0 bg-sandro-gold text-sandro-black text-xs font-bold px-4 py-1.5 uppercase tracking-wider rounded-bl-lg">
+                            Plano Exclusivo
+                        </div>
+                        <h3 class="text-2xl font-heading font-bold mb-2">Mensalidade</h3>
+                        <div class="flex items-start justify-center text-sandro-gold mb-4">
+                            <span class="text-2xl mt-2 mr-1 font-medium">R$</span>
+                            <span class="text-6xl font-heading font-bold">99<span class="text-4xl">,90</span></span>
+                            <span class="text-lg mt-auto mb-2 ml-1 text-gray-400">/mês</span>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-8">Tenha acesso a preços especiais em até <strong class="text-white">4 utilizações</strong> por mês.</p>
+                        
+                        <a href="javascript:void(0)" onclick="window.open(`https://wa.me/${whatsappNumber}?text=${clubeMessage}`, '_blank')" 
+                           class="w-full inline-flex justify-center items-center px-6 py-4 border border-transparent text-base font-bold rounded-sm text-sandro-black bg-sandro-gold hover:bg-sandro-goldHover transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+                            <i class="fab fa-whatsapp mr-2 text-xl"></i> Quero Entrar para o Clube
+                        </a>
+                    </div>
+
+                    <!-- Right Side (Tabela de Economia & Vantagens) -->
+                    <div class="lg:w-3/5 p-8 sm:p-10">
+                        <h4 class="text-xl font-heading font-bold mb-6 border-b border-sandro-dark pb-3">Tabela de Economia do Membro</h4>
+                        
+                        <!-- Tabela -->
+                        <div class="space-y-4 mb-8">
+                            <!-- Linha Barba -->
+                            <div class="flex justify-between items-center bg-sandro-black p-4 rounded-sm">
+                                <div>
+                                    <span class="block font-bold text-white text-lg">Barba</span>
+                                    <span class="text-xs text-gray-400 line-through">Normal: R$15,00</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="block font-bold text-sandro-gold text-xl">R$12,00</span>
+                                    <span class="text-xs text-green-500 font-medium">Economia de 20%</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Linha Corte -->
+                            <div class="flex justify-between items-center bg-sandro-black p-4 rounded-sm">
+                                <div>
+                                    <span class="block font-bold text-white text-lg">Corte</span>
+                                    <span class="text-xs text-gray-400 line-through">Normal: R$20,00</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="block font-bold text-sandro-gold text-xl">R$17,00</span>
+                                    <span class="text-xs text-green-500 font-medium">Economia de 15%</span>
+                                </div>
+                            </div>
+
+                            <!-- Linha Combo -->
+                            <div class="flex justify-between items-center bg-sandro-black p-4 rounded-sm border border-sandro-gold/20">
+                                <div>
+                                    <span class="block font-bold text-white text-lg">Cabelo + Barba</span>
+                                    <span class="text-xs text-gray-400 line-through">Normal: R$35,00</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="block font-bold text-sandro-gold text-xl">R$24,00</span>
+                                    <span class="text-xs text-green-500 font-medium">Economia > 30%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vantagens -->
+                        <h4 class="text-lg font-heading font-bold mb-4">Vantagens do Assinante</h4>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-4 text-sm text-gray-300">
+                            <li class="flex items-start"><i class="fas fa-check text-sandro-gold mt-1 mr-2"></i> Até 4 utilizações por mês</li>
+                            <li class="flex items-start"><i class="fas fa-check text-sandro-gold mt-1 mr-2"></i> Atendimento prioritário</li>
+                            <li class="flex items-start"><i class="fas fa-check text-sandro-gold mt-1 mr-2"></i> Descontos exclusivos</li>
+                            <li class="flex items-start"><i class="fas fa-check text-sandro-gold mt-1 mr-2"></i> Benefícios reservados</li>
+                            <li class="flex items-start"><i class="fas fa-check text-sandro-gold mt-1 mr-2"></i> Economia em todos serviços</li>
+                            <li class="flex items-start"><i class="fas fa-check text-sandro-gold mt-1 mr-2"></i> Melhor custo-benefício</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== GALERIA ======================== -->
+    <section id="galeria" class="py-24 bg-sandro-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Nosso Trabalho</h2>
+                <p class="text-gray-400">Qualidade que se vê no espelho. Confira algumas de nossas obras.</p>
+            </div>
+
+            <!-- Cards de Trabalho -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+                <div class="aspect-square overflow-hidden rounded-sm relative group fade-in">
+                    <img src="imgs/img1.png" alt="Corte Moderno" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-sandro-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-sandro-gold font-medium border border-sandro-gold px-4 py-2 rounded-sm">Corte Degradê</span>
+                    </div>
+                </div>
+                <div class="aspect-square overflow-hidden rounded-sm relative group fade-in" style="transition-delay: 100ms;">
+                    <img src="imgs/img2.png" alt="Alinhamento de Barba" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-sandro-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-sandro-gold font-medium border border-sandro-gold px-4 py-2 rounded-sm">Moicano</span>
+                    </div>
+                </div>
+                <div class="aspect-square overflow-hidden rounded-sm relative group fade-in" style="transition-delay: 200ms;">
+                    <img src="imgs/img3.png" alt="Ambiente" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-sandro-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <span class="text-sandro-gold font-medium border border-sandro-gold px-4 py-2 rounded-sm">Nosso Espaço</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão Instagram -->
+            <div class="text-center fade-in">
+                <a href="https://www.instagram.com/sandrobarbercg/" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-8 py-3 border border-sandro-graphite bg-sandro-graphite text-white font-medium rounded-sm hover:border-sandro-gold hover:text-sandro-gold transition-colors">
+                    <i class="fab fa-instagram mr-2"></i> Ver mais no Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== INSTAGRAM ======================== -->
+    <section id="instagram" class="py-20 bg-sandro-graphite border-y border-sandro-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-in">
+                <i class="fab fa-instagram text-4xl text-sandro-gold mb-4"></i>
+                <h2 class="text-3xl font-heading font-bold mb-2">Acompanhe nosso dia a dia</h2>
+                <p class="text-gray-400 mb-8">Siga @sandrobarber e fique por dentro de tendências, antes e depois, e ofertas exclusivas.</p>
+                <a href="#" class="inline-block text-sandro-gold font-bold hover:text-sandro-goldHover underline underline-offset-4 decoration-2 transition-colors">
+                    Seguir Perfil Oficial
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== CTA FINAL ======================== -->
+    <section class="py-24 bg-sandro-gold relative overflow-hidden">
+        <!-- Textura de Fundo -->
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] mix-blend-multiply"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 fade-in">
+            <h2 class="text-4xl md:text-5xl font-heading font-bold text-sandro-black mb-6">Comece a economizar hoje mesmo.</h2>
+            <p class="text-xl text-sandro-black/80 mb-10 font-medium">
+                Entre para o Clube Sandro Barber e aproveite condições exclusivas para manter seu visual sempre impecável.
+            </p>
+            <a href="javascript:void(0)" onclick="window.open(`https://wa.me/${whatsappNumber}?text=${clubeMessage}`, '_blank')" 
+               class="inline-flex justify-center items-center px-10 py-5 bg-sandro-black text-sandro-gold text-lg font-bold rounded-sm hover:bg-sandro-graphite transition-all transform hover:scale-105 shadow-2xl">
+                <i class="fab fa-whatsapp mr-3 text-2xl"></i> Quero Entrar para o Clube
+            </a>
+        </div>
+    </section>
+
+    <!-- ======================== LOCALIZAÇÃO E CONTATO ======================== -->
+    <section id="contato" class="py-24 bg-sandro-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Informações -->
+                <div class="fade-in">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-8 text-white">Onde nos encontrar</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="mt-1 w-12 h-12 flex-shrink-0 bg-sandro-graphite rounded-sm flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-sandro-gold text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-white mb-1">Endereço</h4>
+                                <p class="text-gray-400">Rua Maria da guia Muniz Albuquerques<br>Campina Grande - PB, 58433-532</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="mt-1 w-12 h-12 flex-shrink-0 bg-sandro-graphite rounded-sm flex items-center justify-center">
+                                <i class="far fa-clock text-sandro-gold text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-white mb-1">Horário de Funcionamento</h4>
+                                <p class="text-gray-400">Segunda a Sábado: 09h às 12h e 14h às 19h<br>Domingo: 09h às 13h</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="mt-1 w-12 h-12 flex-shrink-0 bg-sandro-graphite rounded-sm flex items-center justify-center">
+                                <i class="fab fa-whatsapp text-sandro-gold text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-white mb-1">WhatsApp</h4>
+                                <p class="text-gray-400">(83) 8746-0582</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <a href="javascript:void(0)" onclick="window.open(`https://wa.me/${whatsappNumber}?text=${defaultMessage}`, '_blank')" 
+                           class="inline-flex items-center text-sandro-black bg-sandro-light px-6 py-3 rounded-sm font-bold hover:bg-white transition-colors">
+                            <i class="fab fa-whatsapp text-green-600 mr-2 text-lg"></i> Enviar Mensagem
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mapa Mockup -->
+                <div class="fade-in bg-sandro-graphite p-2 rounded-sm h-[400px] w-full">
+                    <!-- Substitua o src do iframe pelo seu link do Google Maps Embutido -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975870296716!2d-46.65882408447551!3d-23.56133748468249!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1628178879685!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="rounded-sm opacity-80 hover:opacity-100 transition-opacity"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== RODAPÉ ======================== -->
+    <footer class="bg-[#0A0A0A] border-t border-sandro-graphite pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Coluna 1 -->
+                <div>
+                    <a href="#" class="font-heading text-2xl font-bold text-sandro-light tracking-wider block mb-6">
+                        SANDRO<span class="text-sandro-gold">BARBER</span>
+                    </a>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                        Elevando o padrão da barbearia. Oferecemos cortes precisos, cuidado com a barba e uma experiência premium para o homem moderno.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-sandro-graphite rounded-sm flex items-center justify-center text-gray-400 hover:text-sandro-gold hover:bg-sandro-dark transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="javascript:void(0)" onclick="window.open(`https://wa.me/${whatsappNumber}?text=${defaultMessage}`, '_blank')" class="w-10 h-10 bg-sandro-graphite rounded-sm flex items-center justify-center text-gray-400 hover:text-sandro-gold hover:bg-sandro-dark transition-all">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna 2 -->
+                <div>
+                    <h4 class="text-white font-bold mb-6">Links Rápidos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#inicio" class="text-sm text-gray-400 hover:text-sandro-gold transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="text-sm text-gray-400 hover:text-sandro-gold transition-colors">Sobre a Barbearia</a></li>
+                        <li><a href="#clube" class="text-sm text-sandro-gold font-medium hover:underline">Clube Sandro Barber</a></li>
+                        <li><a href="#galeria" class="text-sm text-gray-400 hover:text-sandro-gold transition-colors">Nossos Cortes</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3 -->
+                <div>
+                    <h4 class="text-white font-bold mb-6">Contato</h4>
+                    <ul class="space-y-3">
+                        <li class="text-sm text-gray-400"><i class="fas fa-phone mr-2 text-sandro-gold"></i> (83) 8746-0582</li>
+                        <li class="text-sm text-gray-400"><i class="fas fa-envelope mr-2 text-sandro-gold"></i> contato@sandrobarber.com.br</li>
+                        <li class="text-sm text-gray-400"><i class="fas fa-map-marker-alt mr-2 text-sandro-gold"></i> Rua Maria da guia Muniz Albuquerques, Campina Grande</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-sandro-graphite pt-8 text-center md:flex md:justify-between md:text-left">
+                <p class="text-xs text-gray-500 mb-4 md:mb-0">
+                    &copy; <span id="year"></span> Sandro Barber. Todos os direitos reservados.
+                </p>
+                <p class="text-xs text-gray-500">
+                    
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================== SCRIPTS ======================== -->
+    <script>
+        // Atualizar ano do copyright
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Menu Mobile Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('open');
+            if(menu.classList.contains('open')){
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('open');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Intersection Observer para animações de Fade-in
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Opcional: parar de observar após animar
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach((element) => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
